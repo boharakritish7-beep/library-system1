@@ -1,0 +1,33 @@
+name: Python application CI
+
+on:
+  # Triggers the workflow on push and pull request events to the 'main' branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v3
+      with:
+        # Use a consistent Python version
+        python-version: "3.10" 
+        
+    - name: Install dependencies (flake8, pytest)
+      run: |
+        python -m pip install --upgrade pip
+        # Install testing and linting tools
+        pip install flake8 pytest
+        # Install any other dependencies your LMS code uses
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        
+    - name: Test with pytest (Runs the unit tests)
+      run: |
+        # This command automatically finds and runs all tests in test_*.py files
+        pytest
